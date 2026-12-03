@@ -1,0 +1,402 @@
+[
+ {
+  "section": "2.1 Agent workflow",
+  "item": "Data in: rainfall, river, terrain, images, citizen reports",
+  "how": "Open-Meteo live rain/river, DEM grid, image model, citizen photo reports feed one pipeline",
+  "where": "backend/main.py, twin.py, ops.py",
+  "status": "keys",
+  "note": "Live calls need internet; DEM is synthetic until you add a real crop"
+ },
+ {
+  "section": "2.1 Agent workflow",
+  "item": "Forecast + twin: risk per area, flood mapping, elevation what-if",
+  "how": "Ridge risk model, tile flood map, elevation simulator with time-to-impact",
+  "where": "/, /extent, /twin",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "2.1 Agent workflow",
+  "item": "Agent team: Warning, Planner, Verify draft the actions",
+  "how": "LangGraph graph Monitor -> Warning -> Verify -> Planner (queue). Planner agent for household plans is rule-based",
+  "where": "backend/agents.py, twin.py",
+  "status": "done",
+  "note": "LLM wording optional (needs key)"
+ },
+ {
+  "section": "2.1 Agent workflow",
+  "item": "Approval gate: officer approves, edits or rejects; nothing public unapproved",
+  "how": "Command centre queue; database trigger refuses unapproved delivery (SQLite + Postgres)",
+  "where": "/command, ops_db.py, supabase 007",
+  "status": "done",
+  "note": "12/12 unapproved sends blocked in self-test"
+ },
+ {
+  "section": "2.1 Agent workflow",
+  "item": "Delivery: map and e-mail alerts, personal plans, shelters, live dashboard",
+  "how": "Map banner, in-app inbox, Resend e-mail, push notifications (PWA), plans, shelters",
+  "where": "Shell banner, /inbox, ops.py _deliver",
+  "status": "keys",
+  "note": "E-mail needs RESEND_API_KEY"
+ },
+ {
+  "section": "2.1 Agent workflow",
+  "item": "Role-based access + activity log of every agent action",
+  "how": "5 roles, API + RLS checks, full activity log with CSV export",
+  "where": "/admin/ops, supabase 003/007",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "2.2 Technology",
+  "item": "Frontend: Next.js, React, TypeScript, Leaflet maps, charts",
+  "how": "Next.js 14 + Tailwind + Leaflet + Recharts; installable PWA",
+  "where": "frontend/",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "2.2 Technology",
+  "item": "Backend API: Node.js (Express / Next.js routes)",
+  "how": "Next.js API routes (cron, alert dispatch) + FastAPI operations service",
+  "where": "frontend/app/api, backend/ops.py",
+  "status": "done",
+  "note": "No separate Express server; Next.js routes are used"
+ },
+ {
+  "section": "2.2 Technology",
+  "item": "AI service: Python, FastAPI, LangGraph, LLM, human approval",
+  "how": "FastAPI + LangGraph + optional Claude wording with Verify guard",
+  "where": "backend/agents.py",
+  "status": "keys",
+  "note": "LLM step untested without key"
+ },
+ {
+  "section": "2.2 Technology",
+  "item": "Forecast, vision, simulator: scikit-learn, CNN (PyTorch), NumPy simulator",
+  "how": "Ridge pipeline, ResNet18/CLIP image model, NumPy Dijkstra simulator",
+  "where": "backend/",
+  "status": "keys",
+  "note": "Image model needs torch (not run in my sandbox)"
+ },
+ {
+  "section": "2.2 Technology",
+  "item": "Database + auth: Supabase PostgreSQL, PostGIS, Auth, Realtime, Storage",
+  "how": "Migrations 001-007: PostGIS, Google login, RLS, Realtime publication, private photo bucket",
+  "where": "supabase/",
+  "status": "done",
+  "note": "125 SQL checks on PG16+PostGIS; hosted project not tested"
+ },
+ {
+  "section": "2.2 Technology",
+  "item": "E-mail: Resend",
+  "how": "Retrying sender, delivery log, e-mail per approved alert",
+  "where": "ops.py, frontend/app/api",
+  "status": "keys",
+  "note": "Needs key + domain"
+ },
+ {
+  "section": "2.2 Technology",
+  "item": "Deployment: Vercel, GitHub, FastAPI deployment",
+  "how": "vercel.json + cron, deployment guide, hosting comparison",
+  "where": "docs/DEPLOYMENT.md",
+  "status": "keys",
+  "note": "Not deployed by me"
+ },
+ {
+  "section": "2.3 Datasets",
+  "item": "Kaggle Flood Prediction (naiyakhalid)",
+  "how": "Trains/evaluates the Ridge model",
+  "where": "backend/models, notebooks",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "2.3 Datasets",
+  "item": "Kaggle Playground S4E5 benchmark",
+  "how": "Not available offline",
+  "where": "-",
+  "status": "partial",
+  "note": "Add to notebook and records"
+ },
+ {
+  "section": "2.3 Datasets",
+  "item": "Open-Meteo forecast/flood/historical APIs",
+  "how": "Live rain + river discharge, 7-day outlook",
+  "where": "main.py _live_for",
+  "status": "keys",
+  "note": "Needs internet"
+ },
+ {
+  "section": "2.3 Datasets",
+  "item": "Public DEM + OpenStreetMap",
+  "how": "OSM base map used; DEM loader accepts a real crop, synthetic fallback",
+  "where": "twin.py",
+  "status": "partial",
+  "note": "Real DEM not bundled"
+ },
+ {
+  "section": "2.3 Datasets",
+  "item": "Public flood-image dataset (Sen1Floods11)",
+  "how": "Tile classifier accepts any satellite tile image",
+  "where": "/extent",
+  "status": "partial",
+  "note": "Dataset not bundled"
+ },
+ {
+  "section": "2.3 Datasets",
+  "item": "Simulated data labelled as simulated",
+  "how": "Shelters, homes, reports and labelled eval set are labelled",
+  "where": "ops_db.py, /metrics",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "2.4 Difference",
+  "item": "Personal time-to-impact and evacuation plan per household",
+  "how": "Planner with household needs and time-dependent dry route",
+  "where": "/evacuate",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "2.4 Difference",
+  "item": "AI-drafted, officer-approved EN/UR alerts from structured data",
+  "how": "Templates + Verify rules; LLM only rephrases",
+  "where": "/command",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "2.4 Difference",
+  "item": "Verified shelter profiles, live capacity, QR check-in, condition reports",
+  "how": "Shelters module with officer verification and QR",
+  "where": "/shelters, /checkin",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "2.4 Difference",
+  "item": "Home-Watch geo-tagged, time-stamped proof",
+  "how": "Server-measured distance, 10-minute rate limit, owner timeline",
+  "where": "/homewatch",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "2.4 Difference",
+  "item": "One live dashboard with prediction per district",
+  "how": "Dashboard + city pages + 7-day chart",
+  "where": "/, /city/[id]",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "3 Features",
+  "item": "F1 Risk forecasting and live dashboard",
+  "how": "Live data, Ridge model, Leaflet map, ranking, 7-day predicted risk chart",
+  "where": "/, /city/[id]",
+  "status": "keys",
+  "note": "Live rain needs internet"
+ },
+ {
+  "section": "3 Features",
+  "item": "F2 Agentic early-warning alerts",
+  "how": "Agents, EN/UR drafts, approve/edit/reject, banner, e-mail",
+  "where": "/command, /inbox",
+  "status": "keys",
+  "note": "E-mail/LLM need keys"
+ },
+ {
+  "section": "3 Features",
+  "item": "F3 Digital twin + personal planner",
+  "how": "Simulator, time slider, planner with checklist",
+  "where": "/twin, /evacuate",
+  "status": "done",
+  "note": "Synthetic terrain until real DEM"
+ },
+ {
+  "section": "3 Features",
+  "item": "F4 Shelter and Home-Watch network",
+  "how": "Profiles, QR, capacity, patrols",
+  "where": "/shelters, /homewatch",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "3 Features",
+  "item": "F5 Flood-extent mapping + report verification",
+  "how": "Tile map, tile classifier, verified/uncertain/rejected reports",
+  "where": "/extent, /reports",
+  "status": "keys",
+  "note": "CNN needs torch"
+ },
+ {
+  "section": "3.1 Supporting",
+  "item": "(a) Dashboard + approval control + 4 roles",
+  "how": "Command centre, officer approval, citizen/volunteer/officer/admin (+analyst)",
+  "where": "/command, /admin/ops",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "3.1 Supporting",
+  "item": "(b) Activity log of agent actions and approvals",
+  "how": "activity_log table + console + CSV",
+  "where": "/admin/ops",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "3.1 Supporting",
+  "item": "(c) Urdu and English interface",
+  "how": "Language switch, RTL, Urdu alerts/plans/checklists, Naskh font",
+  "where": "lib/i18n.tsx, lib/ur.ts",
+  "status": "partial",
+  "note": "Older pages still partly English"
+ },
+ {
+  "section": "3.1 Supporting",
+  "item": "(d) Privacy: minimum data, consent, RLS",
+  "how": "RLS everywhere, private photo bucket, owner-only patrol history",
+  "where": "supabase 003/007",
+  "status": "partial",
+  "note": "No consent screen yet"
+ },
+ {
+  "section": "4.1 Outcomes",
+  "item": "Working prototype: data, prediction, draft, approval, e-mail, plan, shelter, report",
+  "how": "Full chain works end to end in demo mode",
+  "where": "all",
+  "status": "keys",
+  "note": "Live e-mail untested"
+ },
+ {
+  "section": "4.1 Outcomes",
+  "item": "Approval system proved by tests",
+  "how": "SQL gate tests + API tests + self-test button",
+  "where": "supabase/tests, backend/tests, /metrics",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "4.1 Outcomes",
+  "item": "Measured results for the five metrics",
+  "how": "Success metrics page computes each",
+  "where": "/metrics",
+  "status": "keys",
+  "note": "See 4.3"
+ },
+ {
+  "section": "4.3 Metrics",
+  "item": "High-risk detection recall >=85%, precision >=75%",
+  "how": "100% / 100% (Kaggle split); 96.7% / 100% on 400 pilot cases",
+  "where": "/metrics",
+  "status": "done",
+  "note": "Easy target: label is an exact sum"
+ },
+ {
+  "section": "4.3 Metrics",
+  "item": "CNN F1 >= 0.80",
+  "how": "F1 from notebook summary",
+  "where": "/metrics",
+  "status": "keys",
+  "note": "Re-measure on your own photos"
+ },
+ {
+  "section": "4.3 Metrics",
+  "item": "Alert delivery < 10 s, 100% unapproved blocked",
+  "how": "12/12 blocked; p95 well under 10 s",
+  "where": "/metrics",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "4.3 Metrics",
+  "item": "Report verification accuracy >= 85%",
+  "how": "95.7% on decided, 55% strict (42% go to officer) on simulated set",
+  "where": "/metrics",
+  "status": "partial",
+  "note": "Needs real labelled photos"
+ },
+ {
+  "section": "4.3 Metrics",
+  "item": "Live data >=95% success, <5 s",
+  "how": "Prediction 0.04 s; Open-Meteo rate needs internet",
+  "where": "/metrics",
+  "status": "keys",
+  "note": "Press Probe Open-Meteo online"
+ },
+ {
+  "section": "4.4 Limitations",
+  "item": "Forecast may be wrong",
+  "how": "Disclaimers on every plan/alert, NDMA/PMD priority, officer approval",
+  "where": "UI",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "4.4 Limitations",
+  "item": "Training data not Pakistan-specific",
+  "how": "Stated in UI + live Open-Meteo inputs + pilot cases",
+  "where": "/about, /metrics",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "4.4 Limitations",
+  "item": "AI may write unclear alert",
+  "how": "Templates + 9 Verify rules + human approval",
+  "where": "agents.py",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "4.4 Limitations",
+  "item": "Live data may be limited",
+  "how": "Offline PWA cache, last saved data, labelled demo rain",
+  "where": "sw.js, Forecast7",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "4.4 Limitations",
+  "item": "E-mail may fail",
+  "how": "Delivery log, retries, banner + in-app fallback",
+  "where": "ops.py",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "4.4 Limitations",
+  "item": "Fake reports / Home-Watch misuse",
+  "how": "Login, verified volunteers, rate limits, duplicate check, admin removal",
+  "where": "ops.py",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "4.4 Limitations",
+  "item": "Privacy of location and household",
+  "how": "Minimum data, RLS, private bucket",
+  "where": "supabase",
+  "status": "partial",
+  "note": "Add consent screen"
+ },
+ {
+  "section": "5 Team roles",
+  "item": "Four member roles map to modules",
+  "how": "AI/agents, frontend, schema/API, test/deploy all represented in the repo",
+  "where": "README",
+  "status": "done",
+  "note": ""
+ },
+ {
+  "section": "6 Timeline",
+  "item": "Prototype with all five features, tests, metrics, demo",
+  "how": "All five features, metrics page and demo walk-through",
+  "where": "README",
+  "status": "done",
+  "note": ""
+ }
+]

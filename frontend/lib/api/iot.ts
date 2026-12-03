@@ -1,0 +1,2 @@
+export type Dev = { id: string; name: string; kind: string; kind_label: string; unit: string; lat: number; lon: number; city: string | null; value: number | null; status: string; level: string; last_seen: string | null; online: boolean; warn: number | null; danger: number | null };
+export const STATUS_COLOR: Record<string, string> = { normal: "#16a34a", warning: "#f59e0b", danger: "#dc2626", offline: "#94a3b8", "no data": "#94a3b8" };

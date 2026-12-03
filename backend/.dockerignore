@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+tests/
+data/ops.db*
+data/history.json
+*.md
