@@ -1,0 +1,18 @@
+node_modules/
+.next/
+__pycache__/
+.venv/
+backend/data/history.json
+*.log
+backend/data/ops.db*
+
+.env
+.env.local
+backend/.env
+frontend/.env.local
+tsconfig.tsbuildinfo
+
+# big model files (too large for GitHub, see README)
+backend/models/flood_model.pkl
+backend/models/flood_image_model.pkl
+notebooks/*.pkl
